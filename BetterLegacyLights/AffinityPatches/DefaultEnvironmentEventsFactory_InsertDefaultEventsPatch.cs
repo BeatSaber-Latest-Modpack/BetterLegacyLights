@@ -8,21 +8,20 @@ namespace BetterLegacyLights.AffinityPatches
     internal class DefaultEnvironmentEventsFactory_InsertDefaultEventsPatch : IAffinity
     {
         private readonly PluginConfig _config;
-        private readonly List<LightSet> _lightSetList;
 
         internal DefaultEnvironmentEventsFactory_InsertDefaultEventsPatch(PluginConfig config)
         {
-            _lightSetList = new List<LightSet>()
-            {
-                config.LightSet_BackTop,
-                config.LightSet_RingLights,
-                config.LightSet_LeftLasers,
-                config.LightSet_RightLasers,
-                config.LightSet_BottomBackSide
-            };
-
             _config = config;
         }
+
+        private IEnumerable<LightSet> LightSets => new[]
+        {
+            _config.LightSet_BackTop,
+            _config.LightSet_RingLights,
+            _config.LightSet_LeftLasers,
+            _config.LightSet_RightLasers,
+            _config.LightSet_BottomBackSide
+        };
 
         /// <summary>
         /// Slightly modifies the DefaultEnvironmentEventsFactory to allow injection of custom light events at map start.
@@ -57,7 +56,7 @@ namespace BetterLegacyLights.AffinityPatches
 
         private void InsertCustomEvents(BeatmapData beatmapData)
         {
-            foreach (LightSet lightSet in _lightSetList)
+            foreach (LightSet lightSet in LightSets)
             {
                 if (!lightSet.Enabled)
                     continue;
