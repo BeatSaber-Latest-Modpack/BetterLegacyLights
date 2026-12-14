@@ -61,9 +61,14 @@ namespace BetterLegacyLights.AffinityPatches
                 if (!lightSet.Enabled)
                     continue;
 
+                if (_customJsonDataInstalled && CustomJsonDataEvents.TryInsert(beatmapData, lightSet.BeatmapEventType, lightSet.ColorMode, lightSet.Brightness))
+                    continue;
+
                 beatmapData.InsertBeatmapEventData(new BasicBeatmapEventData(
                     0f, lightSet.BeatmapEventType, lightSet.ColorMode, lightSet.Brightness));
             }
         }
+
+        private static readonly bool _customJsonDataInstalled = IPA.Loader.PluginManager.GetPluginFromId("CustomJSONData") != null;
     }
 }
