@@ -3,9 +3,9 @@
   "id": "BetterLegacyLights",
   "name": "BetterLegacyLights",
   "author": "Exomanz",
-  "version": "1.1.1",
+  "version": "1.1.1+modpack.1",
   "description": "The spiritual successor to BetterStaticLights. Only supported on V1 and V2 environments.",
-  "gameVersion": "1.39.1",
+  "gameVersion": "1.46.0",
   "dependsOn": {
     "BSIPA": "^4.3.5",
     "SiraUtil": "^3.1.14",
