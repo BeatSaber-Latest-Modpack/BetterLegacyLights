@@ -7,6 +7,7 @@ namespace BetterLegacyLights.Installers
     {
         public override void InstallBindings()
         {
+            Container.Bind<BeatmapCacheInvalidator>().AsSingle();
             Container.BindInterfacesTo<SettingsMenu>().AsSingle();
         }
     }

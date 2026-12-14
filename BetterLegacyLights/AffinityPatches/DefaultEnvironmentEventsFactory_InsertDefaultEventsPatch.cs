@@ -1,5 +1,7 @@
 ﻿using SiraUtil.Affinity;
 using System.Collections.Generic;
+using LightshowSaveData = BeatmapSaveDataVersion4.LightshowSaveData;
+using V4BeatmapDataLoader = BeatmapDataLoaderVersion4.BeatmapDataLoader;
 
 namespace BetterLegacyLights.AffinityPatches
 {
@@ -29,19 +31,40 @@ namespace BetterLegacyLights.AffinityPatches
         [AffinityPatch(
             typeof(DefaultEnvironmentEventsFactory),
             nameof(DefaultEnvironmentEventsFactory.InsertDefaultEvents))]
-        public bool PatchFactory(ref BeatmapData beatmapData)
+        public bool PatchFactory(BeatmapData beatmapData)
+        {
+            InsertCustomEvents(beatmapData);
+            return false;
+        }
+
+        /// <summary>
+        /// In newer game versions (e.g. 1.46.0), static lights load the environment's default lightshow instead of calling
+        /// <see cref="DefaultEnvironmentEventsFactory.InsertDefaultEvents"/>.
+        /// <br/>Replace that default lightshow with our custom events when it is a legacy (V1/V2) lightshow.
+        /// </summary>
+        [AffinityPrefix]
+        [AffinityPatch(
+            typeof(V4BeatmapDataLoader),
+            nameof(V4BeatmapDataLoader.InsertFallbackLighting))]
+        public bool PatchFallbackLighting(BeatmapData beatmapData, LightshowSaveData defaultLightshowSaveData)
+        {
+            if (defaultLightshowSaveData?.eventBoxGroups != null && defaultLightshowSaveData.eventBoxGroups.Length > 0)
+                return true;
+
+            InsertCustomEvents(beatmapData);
+            return false;
+        }
+
+        private void InsertCustomEvents(BeatmapData beatmapData)
         {
             foreach (LightSet lightSet in _lightSetList)
             {
-                if (lightSet.Enabled)
-                {
-                    beatmapData.InsertBeatmapEventData(new BasicBeatmapEventData(
-                        0f, lightSet.BeatmapEventType, lightSet.ColorMode, lightSet.Brightness));
-                }
-            }
+                if (!lightSet.Enabled)
+                    continue;
 
-            _config.DidAnySettingChange = false;
-            return false;
+                beatmapData.InsertBeatmapEventData(new BasicBeatmapEventData(
+                    0f, lightSet.BeatmapEventType, lightSet.ColorMode, lightSet.Brightness));
+            }
         }
     }
 }

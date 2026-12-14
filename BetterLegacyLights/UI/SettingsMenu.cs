@@ -9,6 +9,7 @@ namespace BetterLegacyLights.UI
     public class SettingsMenu : IInitializable, IDisposable
     {
         [Inject] private readonly PluginConfig pluginConfig;
+        [Inject] private readonly BeatmapCacheInvalidator cacheInvalidator;
 
         public void Initialize()
         {
@@ -20,6 +21,15 @@ namespace BetterLegacyLights.UI
             GameplaySetup.Instance.RemoveTab("Better Legacy Lights");
         }
 
+        /// <summary>
+        /// Saves the config and drops cached beatmap data so the next map load picks up the new light events.
+        /// </summary>
+        private void OnSettingChanged()
+        {
+            pluginConfig.Changed();
+            cacheInvalidator.Invalidate();
+        }
+
         #region LightSet Enabled Props
         [UIValue("ls-backtop-enabled")]
         public bool BackTopEnabled
@@ -28,7 +38,7 @@ namespace BetterLegacyLights.UI
             set
             {
                 pluginConfig.LightSet_BackTop.Enabled = value;
-                pluginConfig.Changed();
+                OnSettingChanged();
             }
         }
 
@@ -39,7 +49,7 @@ namespace BetterLegacyLights.UI
             set
             {
                 pluginConfig.LightSet_RingLights.Enabled = value;
-                pluginConfig.Changed();
+                OnSettingChanged();
             }
         }
 
@@ -50,7 +60,7 @@ namespace BetterLegacyLights.UI
             set
             {
                 pluginConfig.LightSet_LeftLasers.Enabled = value;
-                pluginConfig.Changed();
+                OnSettingChanged();
             }
         }
 
@@ -61,7 +71,7 @@ namespace BetterLegacyLights.UI
             set
             {
                 pluginConfig.LightSet_RightLasers.Enabled = value;
-                pluginConfig.Changed();
+                OnSettingChanged();
             }
         }
 
@@ -72,7 +82,7 @@ namespace BetterLegacyLights.UI
             set
             {
                 pluginConfig.LightSet_BottomBackSide.Enabled = value;
-                pluginConfig.Changed();
+                OnSettingChanged();
             }
         }
         #endregion
@@ -85,7 +95,7 @@ namespace BetterLegacyLights.UI
             set
             {
                 pluginConfig.LightSet_BackTop.ColorMode = value ? 1 : 5;
-                pluginConfig.Changed();
+                OnSettingChanged();
             }
         }
 
@@ -96,7 +106,7 @@ namespace BetterLegacyLights.UI
             set
             {
                 pluginConfig.LightSet_RingLights.ColorMode = value ? 1 : 5;
-                pluginConfig.Changed();
+                OnSettingChanged();
             }
         }
 
@@ -107,7 +117,7 @@ namespace BetterLegacyLights.UI
             set
             {
                 pluginConfig.LightSet_LeftLasers.ColorMode = value ? 1 : 5;
-                pluginConfig.Changed();
+                OnSettingChanged();
             }
         }
 
@@ -118,7 +128,7 @@ namespace BetterLegacyLights.UI
             set
             {
                 pluginConfig.LightSet_RightLasers.ColorMode = value ? 1 : 5;
-                pluginConfig.Changed();
+                OnSettingChanged();
             }
         }
 
@@ -129,7 +139,7 @@ namespace BetterLegacyLights.UI
             set
             {
                 pluginConfig.LightSet_BottomBackSide.ColorMode = value ? 1 : 5;
-                pluginConfig.Changed();
+                OnSettingChanged();
             }
         }
         #endregion
@@ -142,7 +152,7 @@ namespace BetterLegacyLights.UI
             set
             {
                 pluginConfig.LightSet_BackTop.Brightness = value;
-                pluginConfig.Changed();
+                OnSettingChanged();
             }
         }
 
@@ -153,7 +163,7 @@ namespace BetterLegacyLights.UI
             set
             {
                 pluginConfig.LightSet_RingLights.Brightness = value;
-                pluginConfig.Changed();
+                OnSettingChanged();
             }
         }
 
@@ -164,7 +174,7 @@ namespace BetterLegacyLights.UI
             set
             {
                 pluginConfig.LightSet_LeftLasers.Brightness = value;
-                pluginConfig.Changed();
+                OnSettingChanged();
             }
         }
 
@@ -175,7 +185,7 @@ namespace BetterLegacyLights.UI
             set
             {
                 pluginConfig.LightSet_RightLasers.Brightness = value;
-                pluginConfig.Changed();
+                OnSettingChanged();
             }
         }
 
@@ -186,7 +196,7 @@ namespace BetterLegacyLights.UI
             set
             {
                 pluginConfig.LightSet_BottomBackSide.Brightness = value;
-                pluginConfig.Changed();
+                OnSettingChanged();
             }
         }
         #endregion

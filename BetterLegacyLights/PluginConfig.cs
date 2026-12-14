@@ -7,8 +7,6 @@ namespace BetterLegacyLights
 {
     internal class PluginConfig
     {
-        [Ignore] public bool DidAnySettingChange { get; set; } = false;
-
         public virtual LightSet LightSet_BackTop { get; set; } = new LightSet(
             true, 
             "BackTop", 
@@ -46,8 +44,6 @@ namespace BetterLegacyLights
 
         public virtual void Changed()
         {
-            if (!DidAnySettingChange)
-                DidAnySettingChange = true;
         }
     }
 }
